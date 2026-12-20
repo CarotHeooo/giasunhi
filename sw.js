@@ -1,5 +1,5 @@
 /* Service Worker giúp Gia Sư Nhí hoạt động offline sau lần mở đầu tiên trên GitHub Pages */
-const CACHE_NAME = 'giasunhi-l3-nghiem-thu-v10';
+const CACHE_NAME = 'giasunhi-l3-share-v11';
 const ASSETS = [
   './',
   './index.html',
@@ -14,7 +14,8 @@ const ASSETS = [
   './js/data/subjects-p2.js',
   './js/data/world-p3.js',
   './assets/mascot-owl.png',
-  './assets/world-banner.png'
+  './assets/world-banner.png',
+  './assets/share-cover.jpg'
 ];
 
 self.addEventListener('install', (event) => {
