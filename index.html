@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gia Sư Nhí – Thế Giới Tri Thức (Lớp 3)</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2589ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gia Sư Nhí">
+  <link rel="apple-touch-icon" href="assets/mascot-owl.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-avatar" src="assets/mascot-owl.png" alt="Cú Bông">
+        <div style="min-width:0;">
+          <div class="brand-title">Gia Sư Nhí – Thế Giới Tri Thức</div>
+          <div class="brand-sub">Lớp 3 • Kẹo Pastel Ngọt Ngào (v10)</div>
+        </div>
+      </div>
+      <div class="topbar-stats">
+        <span class="pill pill-blue" id="stat-book">Kết nối tri thức</span>
+        <span class="pill pill-sun" id="stat-stars">0 ⭐</span>
+        <button class="sfx-btn" id="sfx-toggle" data-action="toggle-sfx" aria-label="Bật/tắt âm thanh hiệu ứng" title="Âm thanh vui">🔔</button>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="Điều hướng chính">
+      <button class="nav-btn active" data-view="home"><span class="ico">🏠</span><span>Trang chủ</span></button>
+      <button class="nav-btn" data-view="learn"><span class="ico">📚</span><span>Học tập</span></button>
+      <button class="nav-btn" data-view="tutor"><span class="ico">🦉</span><span>Gia sư AI</span></button>
+      <button class="nav-btn" data-view="progress"><span class="ico">🌱</span><span>Tiến độ</span></button>
+      <button class="nav-btn" data-view="parent"><span class="ico">👨‍👩‍👧</span><span>Phụ huynh</span></button>
+    </nav>
+
+    <main>
+      <section class="view active" id="view-home"></section>
+      <section class="view" id="view-learn"></section>
+      <section class="view" id="view-tutor"></section>
+      <section class="view" id="view-progress"></section>
+      <section class="view" id="view-parent"></section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal">
+      <h3 id="reset-modal-title" style="margin:0 0 8px;">Xác nhận đặt lại dữ liệu?</h3>
+      <p class="small muted">Toàn bộ sao, tiến độ bài học và lịch sử trò chuyện trên thiết bị này sẽ được xóa về trạng thái ban đầu. Nên sao lưu JSON trước khi thực hiện.</p>
+      <div class="actions-row mt-3" style="justify-content:flex-end;">
+        <button class="btn btn-outline btn-sm" data-action="close-reset-modal">Hủy</button>
+        <button class="btn btn-danger btn-sm" data-action="confirm-reset">Đặt lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/data/curriculum.js"></script>
+  <script src="js/data/textbooks.js"></script>
+  <script src="js/data/textbooks-extra.js"></script>
+  <script src="js/data/subjects-p2.js"></script>
+  <script src="js/data/world-p3.js"></script>
+  <script src="js/ai-tutor.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+</body>
+</html>
