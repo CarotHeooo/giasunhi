@@ -87,6 +87,145 @@ window.GSNSubjectsP2 = {
           }
         ]
       }
+,
+      {
+        id: 'l3-tin-2',
+        week: 1,
+        theme: 'Tin học 3 • Bài 1 (KNTT)',
+        title: 'Thông tin và quyết định',
+        objective: 'Nhận biết thông tin thu nhận hằng ngày dẫn đến quyết định của con người (Nguồn: VBT/Trắc nghiệm Tin học 3 KNTT – VietJack).',
+        skillKey: 'tin_thong_tin_quyet_dinh',
+        summary: 'Thông tin là những gì ta nhìn thấy, nghe thấy, đọc được. Dựa vào thông tin nhận được, con người đưa ra quyết định phù hợp. (Nguồn: https://vietjack.com/tin-hoc-3-kn/trac-nghiem-bai-1-thong-tin-va-quyet-dinh.jsp)',
+        example: 'An thấy Hoa rủ chơi nhảy dây vào giờ giải lao → An quyết định đi học bằng đôi giày và mang theo sợi dây.',
+        interactive: {
+          prompt: 'Khoa thấy đồng hồ báo 6 giờ chiều, trời bắt đầu tối dần. Quyết định phù hợp của Khoa là gì?',
+          options: ['Bật đèn học để không bị hại mắt', 'Tắt hết đèn trong phòng', 'Ra sân chơi tiếp', 'Ngủ quên không học bài'],
+          answer: 'Bật đèn học để không bị hại mắt',
+          hint: 'Trời bắt đầu tối dần mà cần học bài thì nên làm gì để bảo vệ mắt?'
+        },
+        quiz: [
+          {
+            q: 'Khi nghe bản tin dự báo thời tiết "Ngày mai trời có thể nắng", quyết định nào phù hợp nhất?',
+            options: ['Đi học mang theo áo mưa dày', 'Đi học mang theo ô, mũ', 'Ở nhà không đi học', 'Mặc thêm thật nhiều áo len'],
+            answer: 'Đi học mang theo ô, mũ',
+            hints: [
+              'Thông tin nhận được là "trời có thể nắng".',
+              'Vật dụng nào giúp che nắng khi đi học?'
+            ],
+            explain: 'Thông tin là trời nắng → quyết định phù hợp là đi học mang theo ô, mũ.',
+            retest: {
+              q: 'Tiếng gà gáy vào sáng sớm báo hiệu trời sắp sáng giúp em đưa ra quyết định nào?',
+              options: ['Tắt đèn đi ngủ tiếp tới tối', 'Chuẩn bị thức dậy, tập thể dục, vệ sinh cá nhân, ăn sáng và đi học', 'Đóng kín cửa không ra khỏi nhà'],
+              answer: 'Chuẩn bị thức dậy, tập thể dục, vệ sinh cá nhân, ăn sáng và đi học',
+              explain: 'Tiếng gà gáy sáng là thông tin âm thanh báo hiệu trời sắp sáng.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'l3-tin-3',
+        week: 8,
+        theme: 'Tin học 3 • Bài 5 (KNTT)',
+        title: 'Sử dụng bàn phím đúng cách',
+        objective: 'Nhận biết các hàng phím trong khu vực chính và hàng phím cơ sở (Nguồn: VBT/Trắc nghiệm Tin học 3 KNTT – VietJack, Loigiaihay).',
+        skillKey: 'tin_ban_phim',
+        summary: 'Khu vực chính của bàn phím gồm 5 hàng phím: hàng phím số, hàng phím trên, hàng phím cơ sở, hàng phím dưới và hàng phím chứa dấu cách. Hai phím có gờ F, J nằm trên hàng phím cơ sở. (Nguồn: https://vietjack.com/tin-hoc-3-kn/trac-nghiem-bai-5-su-dung-ban-phim.jsp)',
+        example: 'Khi gõ xong, luôn đưa các ngón tay về vị trí xuất phát (A, S, D, F và J, K, L, ;) trên hàng phím cơ sở.',
+        interactive: {
+          prompt: 'Hai phím có gờ (F, J) thuộc hàng phím nào?',
+          options: ['Hàng phím số', 'Hàng phím cơ sở', 'Hàng phím trên', 'Hàng phím dưới'],
+          answer: 'Hàng phím cơ sở',
+          hint: 'Đây là hàng phím nơi các ngón tay đặt ở vị trí xuất phát.'
+        },
+        quiz: [
+          {
+            q: 'Khu vực chính của bàn phím gồm mấy hàng phím?',
+            options: ['3 hàng phím', '4 hàng phím', '5 hàng phím', '6 hàng phím'],
+            answer: '5 hàng phím',
+            hints: [
+              'Con thử đếm: hàng phím số, trên, cơ sở, dưới và hàng phím chứa dấu cách!'
+            ],
+            explain: 'Gồm 5 hàng phím: hàng phím số, hàng phím trên, hàng phím cơ sở, hàng phím dưới và hàng phím chứa dấu cách.',
+            retest: {
+              q: 'Các kí tự Q, W, E, R, T, Y, U, I, O, P thuộc hàng phím nào?',
+              options: ['Hàng phím trên', 'Hàng phím cơ sở', 'Hàng phím dưới'],
+              answer: 'Hàng phím trên',
+              explain: 'Q, W, E, R, T, Y, U, I, O, P là các phím của hàng phím trên.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'l3-tin-4',
+        week: 18,
+        theme: 'Tin học 3 • Bài 10 (KNTT)',
+        title: 'Bảo vệ thông tin khi dùng máy tính',
+        objective: 'Nhận biết thông tin cá nhân và cách tự bảo vệ an toàn trên Internet (Nguồn: VBT/Trắc nghiệm Tin học 3 KNTT – VietJack, Loigiaihay).',
+        skillKey: 'tin_bao_ve_thong_tin',
+        summary: 'Họ tên, số điện thoại, địa chỉ nhà, ảnh chụp căn cước công dân là thông tin cá nhân cần bảo vệ. Không tùy tiện chia sẻ thông tin cá nhân và không nháy chuột vào đường liên kết lạ. (Nguồn: https://loigiaihay.com/bai-10-bao-ve-thong-tin-khi-dung-may-tinh-vbt-tin-hoc-3-ket-noi-tri-thuc-a182504.html)',
+        example: 'Khi nhận được yêu cầu gửi thông tin cá nhân hoặc đường liên kết lạ từ người lạ, cần báo ngay cho bố mẹ hoặc thầy cô.',
+        interactive: {
+          prompt: 'Thông tin nào dưới đây KHÔNG phải là thông tin cá nhân?',
+          options: ['Quảng cáo', 'Họ và tên', 'Địa chỉ nhà', 'Số điện thoại của bố'],
+          answer: 'Quảng cáo',
+          hint: 'Thông tin cá nhân là thông tin gắn với riêng em hoặc gia đình em.'
+        },
+        quiz: [
+          {
+            q: 'Khi giao tiếp trên Internet, nếu để lộ địa chỉ gia đình hoặc thông tin cá nhân, điều gì có thể xảy ra?',
+            options: [
+              'Không gặp hậu quả gì cả',
+              'Kẻ xấu có thể lợi dụng để lừa gạt, giả mạo hoặc gây hại cho em và gia đình',
+              'Máy tính sẽ chạy nhanh hơn',
+              'Tự động được thưởng quà'
+            ],
+            answer: 'Kẻ xấu có thể lợi dụng để lừa gạt, giả mạo hoặc gây hại cho em và gia đình',
+            hints: [
+              'Người xấu có thể lợi dụng thông tin riêng tư của gia đình mình.'
+            ],
+            explain: 'Để lộ thông tin cá nhân có thể khiến kẻ xấu lừa gạt, giả mạo hoặc gây hại cho người bị lộ và gia đình.',
+            retest: {
+              q: 'Khi người lạ gửi đường liên kết có nội dung gây tò mò trên mạng, em có nên nháy chuột vào không?',
+              options: ['Không, vì có thể là lừa đảo hoặc không an toàn', 'Có, nháy vào xem ngay cho biết'],
+              answer: 'Không, vì có thể là lừa đảo hoặc không an toàn',
+              explain: 'Chúng ta chỉ truy cập các trang web tin cậy và cảnh giác với liên kết từ người lạ.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'l3-cn-1',
+        week: 6,
+        theme: 'Công nghệ 3 • Bài 2 (KNTT)',
+        title: 'Sử dụng đèn học đúng cách và an toàn',
+        objective: 'Nêu tác dụng và phòng tránh tình huống mất an toàn khi sử dụng đèn học (Nguồn: VBT Công nghệ 3 KNTT – VietJack, Loigiaihay).',
+        skillKey: 'cn_den_hoc',
+        summary: 'Đèn học cung cấp ánh sáng hỗ trợ học tập, giúp bảo vệ mắt và tạo sự tập trung. Cần đặt đèn đúng vị trí và tránh các hành vi mất an toàn điện hoặc hại mắt. (Nguồn: https://loigiaihay.com/bai-2-su-dung-den-hoc-vbt-cong-nghe-3-ket-noi-tri-thuc-a181687.html)',
+        example: 'Không dùng tay ướt bật đèn, không bật tắt liên tục và không ngồi học quá lâu không nghỉ dưới ánh đèn.',
+        interactive: {
+          prompt: 'Dùng tay ướt để bật đèn học có thể gây ra hậu quả gì?',
+          options: ['Gây mất an toàn điện: điện giật', 'Đèn sáng hơn bình thường', 'Giúp tiết kiệm điện', 'Không có ảnh hưởng gì'],
+          answer: 'Gây mất an toàn điện: điện giật',
+          hint: 'Nước dẫn điện nên rất nguy hiểm khi chạm vào công tắc điện!'
+        },
+        quiz: [
+          {
+            q: 'Việc bật và tắt đèn học liên tục sẽ gây ra hậu quả gì?',
+            options: ['Làm mát bóng đèn', 'Gây hại cho thiết bị đèn: hỏng đèn', 'Giúp học tập tập trung hơn', 'Tăng tuổi thọ đèn'],
+            answer: 'Gây hại cho thiết bị đèn: hỏng đèn',
+            hints: [
+              'Đồ điện nếu bật tắt liên tục sẽ rất nhanh bị gì nhỉ?'
+            ],
+            explain: 'Bật và tắt đèn liên tục gây hại cho thiết bị đèn, dễ làm hỏng đèn.',
+            retest: {
+              q: 'Ngồi học quá lâu liên tục dưới ánh đèn học mà không nghỉ ngơi có thể gây ra điều gì?',
+              options: ['Gây hại cho mắt: mờ mắt, cận thị', 'Giúp mắt sáng hơn', 'Giúp đèn tiết kiệm điện'],
+              answer: 'Gây hại cho mắt: mờ mắt, cận thị',
+              explain: 'Ngồi học quá lâu dưới ánh đèn dễ gây mờ mắt, cận thị.'
+            }
+          }
+        ]
+      }
     ],
     'dao-duc': [
       {
