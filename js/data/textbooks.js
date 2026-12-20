@@ -396,7 +396,7 @@ window.GSNTextbooks = {
         visual: { emoji: '☀️ Bác mặt trời mỉm cười chào bé', caption: 'Gọi: "bác" • Tả hành động như người: "thức dậy, mỉm cười"' },
         interactive: {
           prompt: 'Từ nào thể hiện sự nhân hóa trong câu "Chị gió khẽ ru hàng cây ngủ"?',
-          options: ['hàng cây', 'khẽ', 'Chị gió, ru, ngủ', 'trong câu'],
+          options: ['hàng cây', 'khẽ', 'Chị gió, ru, ngủ', 'hàng cây ngủ'],
           answer: 'Chị gió, ru, ngủ',
           hint: 'Gọi gió là "chị" và tả gió biết "ru, ngủ" như người!'
         },
