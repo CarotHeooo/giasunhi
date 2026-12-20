@@ -244,7 +244,8 @@
           const box = document.getElementById(`case-fb-${cid}`);
           if (found && box) {
             if (val === found.answer) {
-              if (!this.state.solvedCases[cid]) {
+              const isFirstDet = !this.state.solvedCases[cid];
+              if (isFirstDet) {
                 this.state.solvedCases[cid] = true;
                 this.state.stars += 3;
                 this.state.gardenItems += 1;
@@ -253,9 +254,10 @@
               }
               box.className = 'feedback-box ok';
               this.playSfx('win'); this.spawnConfetti(26);
-              box.innerHTML = `<strong>🕵️ Phá án thành công! (+3 ⭐)</strong><br>${esc(found.explain)}`;
+              box.innerHTML = `<strong>🕵️ Phá án thành công!${isFirstDet ? ' (+3 ⭐)' : ' (đã nhận sao)'}</strong><br>${esc(found.explain)}`;
             } else {
               box.className = 'feedback-box warn';
+              this.playSfx('soft');
               box.innerHTML = 'Manh mối này chưa khớp lắm, thám tử thử tính lại nhé!';
             }
           }
@@ -264,8 +266,10 @@
           if (t.dataset.val === q.answer) {
             if (this.familyTurn === 'kid') this.familyKidScore += 1;
             else this.familyParentScore += 1;
+            this.playSfx('ting'); this.spawnConfetti(14);
             this.toast('🎉 Chính xác! Cả nhà vỗ tay nào!');
           } else {
+            this.playSfx('soft');
             this.toast(`Đáp án đúng là: ${q.answer}`);
           }
           this.familyTurn = this.familyTurn === 'kid' ? 'parent' : 'kid';
@@ -288,7 +292,8 @@
           const box = document.getElementById(`story-fb-${sid}`);
           if (stObj && box) {
             if (t.dataset.val === stObj.answer) {
-              if (!this.state.readStories[sid]) {
+              const isFirstStory = !this.state.readStories[sid];
+              if (isFirstStory) {
                 this.state.readStories[sid] = true;
                 this.state.stars += 2;
                 this.state.gardenItems += 1;
@@ -297,14 +302,15 @@
               }
               box.className = 'feedback-box ok';
               this.playSfx('ting'); this.spawnConfetti(18);
-              box.innerHTML = '<strong>🌟 Đọc hiểu rất tốt! (+2 ⭐)</strong>';
+              box.innerHTML = `<strong>🌟 Đọc hiểu rất tốt!${isFirstStory ? ' (+2 ⭐)' : ' (đã nhận sao)'}</strong>`;
             } else {
               box.className = 'feedback-box warn';
+              this.playSfx('soft');
               box.innerHTML = 'Con đọc lại câu chuyện thật chậm rồi chọn lại nhé!';
             }
           }
         } else if (action === 'gen-rand-quiz') {
-          this.generateRandomQuiz();
+          this.generateRandomQuiz(t.dataset.mode || this.randMode || 'lessons');
           this.renderLearn();
         } else if (action === 'rand-answer') {
           if (this.randLocked) return;
@@ -320,15 +326,46 @@
             this.renderTopbar();
             if (box) {
               box.className = 'feedback-box ok';
-              box.innerHTML = `<strong>✅ Chính xác! (+1 ⭐)</strong><br>${esc(curQ.explain || '')}<div class="mt-2"><button class="btn btn-mint btn-sm" data-action="rand-next">${this.randIdx + 1 < this.randQuiz.length ? 'Câu tiếp theo →' : 'Hoàn thành đề'}</button></div>`;
+              box.innerHTML = `<strong>✅ Chính xác! (+1 ⭐)</strong><br>${curQ.nguon ? '<em>Giải thích biên soạn:</em> ' : ''}${esc(curQ.explain || '')}<div class="mt-2"><button class="btn btn-mint btn-sm" data-action="rand-next">${this.randIdx + 1 < this.randQuiz.length ? 'Câu tiếp theo →' : 'Hoàn thành đề'}</button></div>`;
             }
           } else {
+            this.playSfx('soft');
             if (box) {
               box.className = 'feedback-box warn';
               box.innerHTML = `<strong>Chưa đúng rồi! Đáp án đúng: ${esc(curQ.answer)}</strong><br>${esc(curQ.explain || '')}<div class="mt-2"><button class="btn btn-primary btn-sm" data-action="rand-next">${this.randIdx + 1 < this.randQuiz.length ? 'Câu tiếp theo →' : 'Xem điểm'}</button></div>`;
             }
           }
         } else if (action === 'rand-next') {
+          this.randIdx += 1;
+          this.randLocked = false;
+          this.renderLearn();
+        } else if (action === 'rand-reveal') {
+          const curQ = this.randQuiz[this.randIdx];
+          const box = document.getElementById('rand-fb');
+          if (curQ && box) {
+            this.playSfx('boop');
+            box.className = 'feedback-box ok';
+            box.innerHTML = `
+              <div><strong>📘 Đáp án gốc:</strong> ${esc(curQ.answerDisplay || curQ.answer)}</div>
+              <p class="mt-1 mb-2"><strong>Giải thích biên soạn:</strong> ${esc(curQ.explain || '')}</p>
+              <div class="actions-row" style="flex-wrap:wrap;gap:8px;">
+                <button class="btn btn-mint btn-sm" data-action="rand-self-mark" data-ok="1">✅ Con làm đúng rồi (+1 ⭐)</button>
+                <button class="btn btn-outline btn-sm" data-action="rand-self-mark" data-ok="0">💡 Con cần xem lại</button>
+              </div>`;
+          }
+        } else if (action === 'rand-self-mark') {
+          if (this.randLocked) return;
+          this.randLocked = true;
+          const ok = t.dataset.ok === '1';
+          if (ok) {
+            this.randScore += 1;
+            this.state.stars += 1;
+            this.playSfx('ting'); this.spawnConfetti(16);
+            this.save();
+            this.renderTopbar();
+          } else {
+            this.playSfx('soft');
+          }
           this.randIdx += 1;
           this.randLocked = false;
           this.renderLearn();
@@ -520,6 +557,7 @@
           return;
         }
         const hint = window.GSNAITutor.getWrongHint(qObj.hints, this.quizAttempts);
+        this.playSfx('soft');
         box.className = 'feedback-box warn';
         box.innerHTML = `
           <div><strong>${esc(hint.label)}</strong></div>
@@ -622,18 +660,46 @@
 
 
 
-    generateRandomQuiz() {
+    generateRandomQuiz(mode) {
+      if (mode) this.randMode = mode;
+      const activeMode = this.randMode || 'lessons';
       const pool = [];
-      this.getAllAvailableLessons().forEach(l => {
-        (l.quiz || []).forEach(q => {
-          pool.push({ source: l.theme || l.subject, q: q.q, options: q.options, answer: q.answer, explain: q.explain });
+      if (activeMode === 'dot2') {
+        (window.GSNQuizBankDot2 || []).forEach(q => {
+          const isMcq = q.dang_goc === 'trac_nghiem_goc' && q.lua_chon_goc;
+          const opts = isMcq
+            ? Object.entries(q.lua_chon_goc).map(([k, v]) => `${k}. ${v}`)
+            : [];
+          const ansText = isMcq
+            ? `${q.dap_an}. ${q.lua_chon_goc[q.dap_an]}`
+            : q.dap_an;
+          pool.push({
+            id: q.id,
+            kind: isMcq ? 'mcq' : 'open',
+            source: `${q.id} • Lớp gốc ${q.lop_goc}`,
+            q: q.cau_hoi,
+            options: opts,
+            answer: ansText,
+            answerDisplay: q.dap_an_noi_dung || q.dap_an,
+            explain: q.giai_thich_bien_soan,
+            nguon: q.nguon,
+            urlNguon: q.url_nguon,
+            ghiChuNguon: q.ghi_chu_nguon || ''
+          });
         });
-      });
+        // Keep curated order or shuffle lightly for 5-question practice? Use all 20 shuffled.
+      } else {
+        this.getAllAvailableLessons().forEach(l => {
+          (l.quiz || []).forEach(q => {
+            pool.push({ kind: 'mcq', source: l.theme || l.subject, q: q.q, options: q.options, answer: q.answer, explain: q.explain });
+          });
+        });
+      }
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      this.randQuiz = pool.slice(0, 5);
+      this.randQuiz = activeMode === 'dot2' ? pool.slice(0, 5) : pool.slice(0, 5);
       this.randIdx = 0;
       this.randScore = 0;
       this.randLocked = false;
@@ -1110,26 +1176,45 @@
           </div>`;
       } else if (this.selectedSubject === 'random-quiz') {
         if (!this.randQuiz.length) this.generateRandomQuiz();
+        const isDot2 = this.randMode === 'dot2';
+        const modeBar = `
+          <div class="actions-row mb-2" style="flex-wrap:wrap;gap:8px;">
+            <button class="btn ${!isDot2 ? 'btn-primary' : 'btn-outline'} btn-sm" data-action="gen-rand-quiz" data-mode="lessons">🎲 Đề bài học (5 câu)</button>
+            <button class="btn ${isDot2 ? 'btn-primary' : 'btn-outline'} btn-sm" data-action="gen-rand-quiz" data-mode="dot2">🏆 Tư duy đợt 2 – bản sạch (20 câu)</button>
+          </div>`;
         if (this.randIdx >= this.randQuiz.length) {
           contentHtml = `
             <div class="card" style="text-align:center;">
+              ${modeBar}
               <div style="font-size:3rem;">🎉</div>
-              <h3>Hoàn thành đề ôn ngẫu nhiên!</h3>
-              <p class="muted">Con trả lời đúng <strong>${this.randScore}/${this.randQuiz.length}</strong> câu.</p>
-              <button class="btn btn-primary" data-action="gen-rand-quiz">🎲 Tạo đề 5 câu mới</button>
+              <h3>Hoàn thành lượt luyện tập!</h3>
+              <p class="muted">Con đạt <strong>${this.randScore}/${this.randQuiz.length}</strong> câu.</p>
+              <button class="btn btn-primary" data-action="gen-rand-quiz">🎲 Tạo lượt 5 câu mới</button>
             </div>`;
         } else {
           const rq = this.randQuiz[this.randIdx];
+          const isOpen = rq.kind === 'open';
+          const srcHtml = rq.nguon
+            ? `<p class="small muted mt-1 mb-2">📚 Nguồn: ${esc(rq.nguon)}${rq.urlNguon ? ` — <a href="${esc(rq.urlNguon)}" target="_blank" rel="noopener noreferrer">xem nguồn gốc</a>` : ''}${rq.ghiChuNguon ? `<br><em>Lưu ý: ${esc(rq.ghiChuNguon)}</em>` : ''}</p>`
+            : '';
+          const bodyHtml = isOpen
+            ? `<div class="note-box mt-2">✏️ <strong>Dạng điền đáp án / tự luận gốc</strong> — Con làm ra giấy nháp trước, không tự thêm phương án trắc nghiệm giả nhé!</div>
+               <div class="actions-row mt-2">
+                 <button class="btn btn-primary btn-sm" data-action="rand-reveal">👁️ Xem đáp án & giải thích biên soạn</button>
+               </div>`
+            : `<div class="option-grid">
+                 ${rq.options.map(o => `<button class="opt-btn" data-action="rand-answer" data-val="${esc(o)}">${esc(o)}</button>`).join('')}
+               </div>`;
           contentHtml = `
             <div class="card">
+              ${modeBar}
               <div class="flex-between">
                 <span class="pill pill-blue">Câu ${this.randIdx + 1}/${this.randQuiz.length} • ${esc(rq.source)}</span>
-                <button class="btn btn-outline btn-sm" data-action="gen-rand-quiz">🎲 Đổi đề khác</button>
+                <button class="btn btn-outline btn-sm" data-action="gen-rand-quiz">🔄 Đổi 5 câu</button>
               </div>
               <h3 class="mt-2">${esc(rq.q)}</h3>
-              <div class="option-grid">
-                ${rq.options.map(o => `<button class="opt-btn" data-action="rand-answer" data-val="${esc(o)}">${esc(o)}</button>`).join('')}
-              </div>
+              ${srcHtml}
+              ${bodyHtml}
               <div id="rand-fb"></div>
             </div>`;
         }
