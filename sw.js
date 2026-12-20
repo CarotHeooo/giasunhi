@@ -1,5 +1,5 @@
 /* Service Worker giúp Gia Sư Nhí hoạt động offline sau lần mở đầu tiên trên GitHub Pages */
-const CACHE_NAME = 'giasunhi-l3-share-v11';
+const CACHE_NAME = 'giasunhi-l3-share-v11b';
 const ASSETS = [
   './',
   './index.html',
